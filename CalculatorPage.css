@@ -1,0 +1,118 @@
+/* Layout dasar */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  /*background: linear-gradient(to right, #030303, #000000);*/
+  background: linear-gradient(to right, #f0f0f0, #dddddd);
+  overflow: hidden;
+}
+
+/* Canvas untuk bola-bola efek latar */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.calculator {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(10px);
+    width: 540px; /* sebelumnya 420px */
+  padding: 40px; /* sebelumnya 30px */
+  border-radius: 40px; /* biar lebih lembut */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Tombol angka dan titik */
+button.digit {
+  background-color: #f9eaff;
+  color: #4a0066;
+  font-size: 2.1rem;
+}
+button.digit:hover {
+  background-color: #edd9ff;
+}
+
+
+/* Tampilan atas */
+.display {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 15px;
+  color: #4a0066;
+  margin-bottom: 20px;
+  word-wrap: break-word;
+  word-break: break-all;
+  font-size: 2.4rem;  /* sebelumnya 2rem */
+  padding: 30px;       /* sebelumnya 20px */
+  min-height: 100px;   /* biar proporsional */
+}
+
+.expression {
+  font-size: 2.1rem;
+  color: #666;
+}
+
+.result {
+  font-size: 2.6rem;
+  font-weight: bold;
+  color: #ad42f5;
+}
+
+/* Grid tombol */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Tombol umum */
+button {
+  font-size: 2.1rem;
+  padding: 25px;
+  border-radius: 20px;  
+  border: none;
+  background-color: #f3e8ff;
+  color: #4a0066;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.25s ease;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+button:hover {
+  background-color: #ebd6ff;
+  transform: scale(1.05);
+}
+
+/* Tombol operator ( + - * / ^ √ ) */
+button.operator {
+  background-color: #d7b0ff;
+  color: #4a0066;
+  font-size: 2.1rem;
+}
+button.operator:active {
+  background-color: #fff;
+  color: #ad42f5;
+}
+
+/* Tombol = */
+button.equals {
+  background-color: #ad42f5;
+  color: white;
+  font-size: 2.1rem;
+}
+button.equals:active {
+  background-color: white;
+  color: #ad42f5;
+}
+
+/* Tombol tak terlihat (placeholder) */
+.placeholder {
+  visibility: hidden;
+}
